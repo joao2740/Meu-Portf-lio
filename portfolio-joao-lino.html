@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>João Lino — Portfólio · Técnico em Desenvolvimento de Sistemas</title>
+<meta name="description" content="Portfólio de João Lino — estudante do Curso Técnico em Desenvolvimento de Sistemas (Senac). Projetos em Node.js, React, Java, SQL e mais." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0E1428;
+    --bg-2: #141B34;
+    --surface: #1A2244;
+    --surface-2: #222B52;
+    --line: #2A3460;
+    --text: #EFE9DA;
+    --text-muted: #8893B2;
+    --text-dim: #5C688A;
+    --accent: #F4A261;
+    --accent-2: #E76F51;
+    --teal: #2A9D8F;
+    --gold: #E9C46A;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --max-w: 1180px;
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* Subtle dot grid background */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ===== NAV ===== */
+  nav.top {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(14, 20, 40, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    max-width: var(--max-w); margin: 0 auto;
+  }
+  .brand {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 18px var(--accent);
+  }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; }
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::before { content: "→ "; color: var(--text-dim); }
+
+  /* ===== HERO ===== */
+  header.hero {
+    padding: 90px 0 60px;
+    position: relative;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 28px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow::before {
+    content: ""; width: 32px; height: 1px; background: var(--accent);
+  }
+  h1.name {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(54px, 9vw, 120px);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    margin: 0 0 24px;
+  }
+  h1.name .accent {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  .lead {
+    max-width: 640px;
+    font-size: clamp(18px, 1.4vw, 21px);
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0 0 36px;
+  }
+  .lead strong { color: var(--text); font-weight: 500; }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text-muted);
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 8px; }
+  .hero-meta b { color: var(--text); font-weight: 500; }
+  .hero-meta .dot { color: var(--accent); }
+
+  /* ===== STATS ===== */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: 60px 0 100px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    padding: 28px 24px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--text);
+  }
+  .stat-num .plus { color: var(--accent); font-style: italic; }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    margin-top: 10px;
+  }
+
+  /* ===== SECTION HEAD ===== */
+  section { padding: 80px 0; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 56px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  h2.sec-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin: 8px 0 0;
+    flex: 1;
+  }
+  h2.sec-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+  .sec-desc {
+    max-width: 360px;
+    color: var(--text-muted);
+    font-size: 15px;
+  }
+
+  /* ===== PROJECTS ===== */
+  .projects {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px;
+    position: relative;
+    transition: transform .35s ease, border-color .35s ease, background .35s ease;
+    overflow: hidden;
+  }
+  .project:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .project::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 28px; right: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+  .proj-cat {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: inline-block;
+  }
+  .proj-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    margin: 0 0 14px;
+    color: var(--text);
+  }
+  .proj-desc {
+    color: var(--text-muted);
+    font-size: 14.5px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+  }
+  .proj-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--text-muted);
+    background: rgba(255,255,255,0.02);
+  }
+  .chip.primary {
+    color: var(--gold);
+    border-color: rgba(233, 196, 106, 0.3);
+    background: rgba(233, 196, 106, 0.06);
+  }
+  .chip.teal {
+    color: var(--teal);
+    border-color: rgba(42, 157, 143, 0.3);
+    background: rgba(42, 157, 143, 0.06);
+  }
+  .proj-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+  }
+  .proj-features li {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 3px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .proj-features li::before {
+    content: "▸";
+    position: absolute; left: 0;
+    color: var(--accent);
+  }
+
+  .project.featured {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  }
+  .featured-inner {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .featured-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent-2);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 14px;
+  }
+  .featured-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(30px, 3.5vw, 42px);
+    line-height: 1.05;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  .featured-desc { color: var(--text-muted); font-size: 16px; margin: 0 0 24px; line-height: 1.6; }
+
+  /* Mock architecture diagram */
+  .arch {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 22px;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .arch .line { display: flex; align-items: center; gap: 10px; }
+  .arch .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    letter-spacing: 0.06em;
+  }
+  .arch .tag.front { background: rgba(244, 162, 97, 0.12); color: var(--accent); }
+  .arch .tag.back { background: rgba(42, 157, 143, 0.12); color: var(--teal); }
+  .arch .tag.db { background: rgba(233, 196, 106, 0.12); color: var(--gold); }
+  .arch .arrow { color: var(--text-dim); }
+
+  /* ===== SKILLS ===== */
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .skill-col h3 {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    margin: 0 0 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .skill-list { list-style: none; padding: 0; margin: 0; }
+  .skill-list li {
+    padding: 10px 0;
+    font-size: 15px;
+    color: var(--text);
+    border-bottom: 1px solid rgba(42, 52, 96, 0.4);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .skill-list li:last-child { border-bottom: none; }
+  .skill-list .level {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ===== JOURNEY / TIMELINE ===== */
+  .journey {
+    position: relative;
+    padding-left: 32px;
+  }
+  .journey::before {
+    content: "";
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), var(--line) 30%, var(--line));
+  }
+  .milestone {
+    position: relative;
+    padding-bottom: 36px;
+  }
+  .milestone:last-child { padding-bottom: 0; }
+  .milestone::before {
+    content: "";
+    position: absolute;
+    left: -32px; top: 6px;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+  }
+  .milestone.done::before {
+    background: var(--accent);
+  }
+  .ms-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .ms-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .ms-desc { color: var(--text-muted); font-size: 14.5px; margin: 0; }
+
+  .journey-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .terminal {
+    background: #0A0F1F;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .term-bar {
+    background: var(--surface);
+    padding: 10px 14px;
+    display: flex; align-items: center; gap: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .term-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+  }
+  .term-dot:nth-child(1) { background: #FF5F56; }
+  .term-dot:nth-child(2) { background: #FFBD2E; }
+  .term-dot:nth-child(3) { background: #27C93F; }
+  .term-title {
+    color: var(--text-dim);
+    margin-left: 14px;
+    font-size: 11px;
+  }
+  .term-body {
+    padding: 20px;
+    line-height: 1.85;
+    color: var(--text-muted);
+  }
+  .term-body .prompt { color: var(--teal); }
+  .term-body .flag { color: var(--accent); }
+  .term-body .cmt { color: var(--text-dim); font-style: italic; }
+  .term-body .out { color: var(--text); }
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 14px;
+    background: var(--accent);
+    vertical-align: middle;
+    animation: blink 1.1s steps(2) infinite;
+    margin-left: 2px;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ===== CONTACT ===== */
+  .contact {
+    background: var(--bg-2);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 100px 0;
+    text-align: center;
+  }
+  .contact-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .contact h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0 0 14px;
+  }
+  .contact h2 em { color: var(--accent); }
+  .contact p {
+    color: var(--text-muted);
+    font-size: 17px;
+    max-width: 540px;
+    margin: 0 auto 40px;
+  }
+  .contact-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transition: all .25s;
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: var(--surface);
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
+  .btn.primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+    font-weight: 500;
+  }
+  .btn.primary:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+
+  footer {
+    padding: 32px 0;
+    text-align: center;
+    color: var(--text-dim);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(2) { border-right: none; }
+    .stat:nth-child(1), .stat:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .projects { grid-template-columns: 1fr; }
+    .featured-inner { grid-template-columns: 1fr; gap: 28px; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .journey-layout { grid-template-columns: 1fr; gap: 48px; }
+    .nav-links { display: none; }
+    .sec-head { flex-direction: column; align-items: flex-start; }
+    section { padding: 60px 0; }
+    header.hero { padding: 60px 0 40px; }
+  }
+  @media (max-width: 500px) {
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); }
+    .stat:last-child { border-bottom: none; }
+    .project { padding: 24px; }
+    .project::before { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="nav-inner">
+    <div class="brand"><span class="brand-dot"></span> João&nbsp;Lino</div>
+    <div class="nav-links">
+      <a href="#projetos">projetos</a>
+      <a href="#stack">stack</a>
+      <a href="#jornada">jornada</a>
+      <a href="#contato">contato</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="eyebrow">Portfólio · 2026</div>
+    <h1 class="name">João&nbsp;Lino<br/><span class="accent">desenvolvedor</span> em formação.</h1>
+    <p class="lead">
+      Estudante do curso <strong>Técnico em Desenvolvimento de Sistemas</strong> no Senac.
+      Construo aplicações <strong>full-stack</strong> com Node.js, React, Java e MySQL — sempre
+      pelo lado prático: cada projeto neste portfólio nasceu de uma aula, virou exercício e foi
+      empurrado para produção pessoal.
+    </p>
+    <div class="hero-meta">
+      <span><span class="dot">●</span> <b>Brasília</b>, DF</span>
+      <span>github · <b>@joao2740</b></span>
+      <span>e-mail · <b>jlino8722@gmail.com</b></span>
+      <span>foco · <b>full-stack jr.</b></span>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">15<span class="plus">+</span></div>
+      <div class="stat-label">Projetos no repo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Linguagens</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Sistemas full-stack</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1.2k<span class="plus">h</span></div>
+      <div class="stat-label">Carga horária do curso</div>
+    </div>
+  </div>
+
+  <!-- PROJETOS -->
+  <section id="projetos">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">/ 01 — Projetos</div>
+        <h2 class="sec-title">Do <em>commit</em> à entrega.</h2>
+      </div>
+      <p class="sec-desc">
+        Uma seleção dos projetos mais completos do repositório <code style="font-family:var(--mono);font-size:13px;color:var(--accent);">Curso-Senac</code>.
+        Os três primeiros são sistemas com backend, banco e interface.
+      </p>
+    </div>
+
+    <div class="projects">
+
+      <!-- FEATURED: Prontuario Eletronico -->
+      <article class="project featured" data-num="DESTAQUE">
+        <div class="featured-inner">
+          <div>
+            <div class="featured-tag">Full-stack · em destaque</div>
+            <h3 class="featured-title">Prontuário Eletrônico</h3>
+            <p class="featured-desc">
+              Sistema completo para registro clínico de pacientes, com autenticação por JWT,
+              hash de senhas com bcrypt e API REST construída em Express. O frontend consome
+              os endpoints e o MySQL guarda os dados sensíveis sob as boas práticas de LGPD
+              que estudei na trilha do curso.
+            </p>
+            <div class="proj-stack">
+              <span class="chip primary">Node.js</span>
+              <span class="chip primary">Express 5</span>
+              <span class="chip teal">JWT</span>
+              <span class="chip teal">bcrypt</span>
+              <span class="chip">MySQL2</span>
+              <span class="chip">dotenv</span>
+              <span class="chip">CORS</span>
+            </div>
+          </div>
+          <div class="arch" aria-hidden="true">
+            <div class="line"><span class="tag front">CLIENT</span> &nbsp;frontend / login + dashboard</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">│</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">▼ &nbsp;HTTP + Bearer Token</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">│</div>
+            <div class="line"><span class="tag back">API</span> &nbsp;&nbsp;express + jwt + bcrypt</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">│</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">▼ &nbsp;mysql2 / pool</div>
+            <div class="line" style="color:var(--text-dim); padding-left: 18px;">│</div>
+            <div class="line"><span class="tag db">DB</span> &nbsp;&nbsp;&nbsp;pacientes · consultas · users</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SPA Oftalmologia -->
+      <article class="project" data-num="02">
+        <div class="proj-cat">Frontend · SPA</div>
+        <h3 class="proj-title">Clínica de Oftalmologia</h3>
+        <p class="proj-desc">
+          Single Page Application para uma clínica de oftalmologia. Roteamento client-side,
+          componentes reaproveitáveis e build otimizado com Vite. Foco em experiência fluida
+          e identidade visual coerente.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">React</span>
+          <span class="chip primary">Vite</span>
+          <span class="chip">JSX</span>
+          <span class="chip">CSS Modules</span>
+          <span class="chip">ESLint</span>
+        </div>
+        <ul class="proj-features">
+          <li>Componentização por <i>features</i></li>
+          <li>HMR e build incremental com Vite</li>
+          <li>Configuração própria de lint</li>
+        </ul>
+      </article>
+
+      <!-- Cliente App -->
+      <article class="project" data-num="03">
+        <div class="proj-cat">Full-stack · CRUD</div>
+        <h3 class="proj-title">Cliente-App</h3>
+        <p class="proj-desc">
+          Aplicação de cadastro e gestão de clientes em arquitetura clássica de 3 camadas
+          (frontend, API e banco). Implementei o ciclo completo: modelagem, endpoints REST e
+          consumo no front.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">Express</span>
+          <span class="chip">MySQL2</span>
+          <span class="chip">CORS</span>
+          <span class="chip teal">REST</span>
+          <span class="chip">HTML/CSS/JS</span>
+        </div>
+        <ul class="proj-features">
+          <li>CRUD completo de clientes</li>
+          <li>Estrutura separada: <code style="font-family:var(--mono);font-size:11px;">/backend</code>, <code style="font-family:var(--mono);font-size:11px;">/frontend</code>, <code style="font-family:var(--mono);font-size:11px;">/database</code></li>
+          <li>Scripts SQL versionados</li>
+        </ul>
+      </article>
+
+      <!-- Sistema Comercial Java Swing -->
+      <article class="project" data-num="04">
+        <div class="proj-cat">Desktop · Java</div>
+        <h3 class="proj-title">Sistema Comercial em Java Swing</h3>
+        <p class="proj-desc">
+          Aplicação desktop com interface gráfica em Swing. Trabalho de POO aplicada a um
+          cenário real de gestão comercial, com integração a banco relacional via JDBC.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">Java</span>
+          <span class="chip">Swing</span>
+          <span class="chip">JDBC</span>
+          <span class="chip teal">POO</span>
+          <span class="chip">SQL</span>
+        </div>
+        <ul class="proj-features">
+          <li>Padrão MVC adaptado</li>
+          <li>Janelas modais e formulários nativos</li>
+          <li>Persistência em banco relacional</li>
+        </ul>
+      </article>
+
+      <!-- Sistema de Gestao Farmacia -->
+      <article class="project" data-num="05">
+        <div class="proj-cat">Sistema · Gestão</div>
+        <h3 class="proj-title">Gestão de Farmácia</h3>
+        <p class="proj-desc">
+          Projeto de gestão de estoque e vendas voltado para uma farmácia. Modelagem de
+          domínio com produtos, lotes, validades e movimentações.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">Java</span>
+          <span class="chip">SQL</span>
+          <span class="chip teal">POO</span>
+          <span class="chip">Modelagem</span>
+        </div>
+        <ul class="proj-features">
+          <li>Controle de estoque e validades</li>
+          <li>Modelo de dados normalizado</li>
+        </ul>
+      </article>
+
+      <!-- API Node Express -->
+      <article class="project" data-num="06">
+        <div class="proj-cat">Backend · API</div>
+        <h3 class="proj-title">API REST com Node.js & Express</h3>
+        <p class="proj-desc">
+          Trilha completa de desenvolvimento de APIs: do <i>"Hello World"</i> em Express até
+          rotas com middleware, tratamento de erros e refatoração para melhor experiência de uso.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">Node.js</span>
+          <span class="chip primary">Express</span>
+          <span class="chip teal">REST</span>
+          <span class="chip">Middleware</span>
+        </div>
+        <ul class="proj-features">
+          <li>Roteamento modularizado</li>
+          <li>Refatoração para melhor UX de API</li>
+        </ul>
+      </article>
+
+      <!-- Desafio Refatoracao React -->
+      <article class="project" data-num="07">
+        <div class="proj-cat">Frontend · Refatoração</div>
+        <h3 class="proj-title">Desafio de Refatoração em React</h3>
+        <p class="proj-desc">
+          Exercício de quebrar uma página monolítica em componentes reaproveitáveis,
+          organizando seções, cards de serviço e cabeçalho como peças independentes.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">React</span>
+          <span class="chip primary">Vite</span>
+          <span class="chip">JSX</span>
+          <span class="chip teal">Componentização</span>
+        </div>
+        <ul class="proj-features">
+          <li>Separação <code style="font-family:var(--mono);font-size:11px;">/components</code> e <code style="font-family:var(--mono);font-size:11px;">/sections</code></li>
+          <li>Estilos modulares</li>
+        </ul>
+      </article>
+
+      <!-- SQL E-commerce -->
+      <article class="project" data-num="08">
+        <div class="proj-cat">Banco de Dados</div>
+        <h3 class="proj-title">E-commerce em SQL</h3>
+        <p class="proj-desc">
+          Estudo aprofundado de banco relacional aplicado a um cenário de e-commerce: DDL,
+          DML, <b>views</b>, <b>procedures</b> e <b>transações</b> para garantir integridade
+          em operações críticas como compras e estoque.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">MySQL</span>
+          <span class="chip teal">Views</span>
+          <span class="chip teal">Procedures</span>
+          <span class="chip teal">Transações</span>
+          <span class="chip">DDL/DML</span>
+        </div>
+        <ul class="proj-features">
+          <li>Modelagem normalizada de loja online</li>
+          <li>Otimização com views</li>
+          <li>Procedures para regras de negócio</li>
+        </ul>
+      </article>
+
+      <!-- Testes Automatizados -->
+      <article class="project" data-num="09">
+        <div class="proj-cat">Qualidade · Testes</div>
+        <h3 class="proj-title">Testes Automatizados (Vitest & Jest)</h3>
+        <p class="proj-desc">
+          Coleção de exercícios com testes unitários e de integração para componentes React,
+          serviços de autenticação e validadores de login. Inclui plano de testes manuais em
+          planilha e relatório técnico.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">Vitest</span>
+          <span class="chip primary">Jest</span>
+          <span class="chip">Testing Library</span>
+          <span class="chip teal">TDD</span>
+        </div>
+        <ul class="proj-features">
+          <li>Testes de componentes (Header, Hero, CardArea...)</li>
+          <li>Testes de serviços (auth, mysql, login)</li>
+          <li>Plano de testes manuais documentado</li>
+        </ul>
+      </article>
+
+      <!-- LGPD -->
+      <article class="project" data-num="10">
+        <div class="proj-cat">Pesquisa · LGPD</div>
+        <h3 class="proj-title">Estudos em LGPD</h3>
+        <p class="proj-desc">
+          Trilha LINO 2025: documentação sobre o papel dos guardiões de dados, direitos do
+          titular e análise dos artigos 5º e 6º da LGPD. Base teórica que aplico nos projetos
+          que lidam com dados pessoais.
+        </p>
+        <div class="proj-stack">
+          <span class="chip">LGPD</span>
+          <span class="chip">Privacidade</span>
+          <span class="chip teal">Governança</span>
+        </div>
+        <ul class="proj-features">
+          <li>Direitos do titular de dados</li>
+          <li>Papel do encarregado (DPO)</li>
+        </ul>
+      </article>
+
+      <!-- Linguagem C -->
+      <article class="project" data-num="11">
+        <div class="proj-cat">Fundamentos · UC4</div>
+        <h3 class="proj-title">Linguagem C</h3>
+        <p class="proj-desc">
+          Base de algoritmos e lógica de programação em C: tipos, ponteiros, controle de fluxo
+          e estruturação de programas. Onde a fundação do raciocínio computacional foi montada.
+        </p>
+        <div class="proj-stack">
+          <span class="chip primary">C</span>
+          <span class="chip teal">Algoritmos</span>
+          <span class="chip">Ponteiros</span>
+        </div>
+        <ul class="proj-features">
+          <li>Exercícios práticos passo a passo</li>
+          <li>Base para entender linguagens modernas</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">/ 02 — Stack</div>
+        <h2 class="sec-title">As <em>ferramentas</em> que uso.</h2>
+      </div>
+      <p class="sec-desc">
+        Foco em web full-stack, com bagagem em desktop e fundamentos sólidos.
+        O nível abaixo é honesto — em formação significa exatamente isso.
+      </p>
+    </div>
+
+    <div class="skill-grid">
+      <div class="skill-col">
+        <h3>Frontend</h3>
+        <ul class="skill-list">
+          <li>HTML5 & CSS3 <span class="level">sólido</span></li>
+          <li>JavaScript (ES6+) <span class="level">sólido</span></li>
+          <li>React <span class="level">em uso</span></li>
+          <li>Vite <span class="level">em uso</span></li>
+          <li>Responsividade <span class="level">em uso</span></li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Backend & Dados</h3>
+        <ul class="skill-list">
+          <li>Node.js + Express <span class="level">em uso</span></li>
+          <li>Java (POO + Swing) <span class="level">em uso</span></li>
+          <li>MySQL <span class="level">sólido</span></li>
+          <li>JWT & bcrypt <span class="level">aprendendo</span></li>
+          <li>C (fundamentos) <span class="level">estudado</span></li>
+        </ul>
+      </div>
+      <div class="skill-col">
+        <h3>Práticas & Tooling</h3>
+        <ul class="skill-list">
+          <li>Git & GitHub <span class="level">diário</span></li>
+          <li>Vitest / Jest <span class="level">em uso</span></li>
+          <li>VS Code / IntelliJ <span class="level">diário</span></li>
+          <li>Scrum & Kanban <span class="level">estudado</span></li>
+          <li>LGPD aplicada <span class="level">estudado</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="jornada">
+    <div class="sec-head">
+      <div>
+        <div class="sec-num">/ 03 — Jornada</div>
+        <h2 class="sec-title">Do <code style="font-family:var(--mono);font-size:0.6em;color:var(--accent);">git init</code> até <em>hoje</em>.</h2>
+      </div>
+      <p class="sec-desc">
+        A trilha do curso seguiu uma sequência lógica: bases, web, banco, full-stack e qualidade.
+        O repositório segue essa mesma ordem.
+      </p>
+    </div>
+
+    <div class="journey-layout">
+      <div class="journey">
+        <div class="milestone done">
+          <div class="ms-date">Fase 01 · Fundamentos</div>
+          <h4 class="ms-title">Lógica e Linguagem C</h4>
+          <p class="ms-desc">Tipos, controle de fluxo, ponteiros, raciocínio algorítmico.</p>
+        </div>
+        <div class="milestone done">
+          <div class="ms-date">Fase 02 · Programação</div>
+          <h4 class="ms-title">Java, POO e Swing</h4>
+          <p class="ms-desc">Primeira aplicação desktop completa e modelagem orientada a objetos.</p>
+        </div>
+        <div class="milestone done">
+          <div class="ms-date">Fase 03 · Dados</div>
+          <h4 class="ms-title">SQL e Modelagem</h4>
+          <p class="ms-desc">Banco relacional aplicado a e-commerce — views, procedures e transações.</p>
+        </div>
+        <div class="milestone done">
+          <div class="ms-date">Fase 04 · Web</div>
+          <h4 class="ms-title">Node.js, Express & React</h4>
+          <p class="ms-desc">APIs REST e SPAs. Primeiros sistemas full-stack saindo do papel.</p>
+        </div>
+        <div class="milestone">
+          <div class="ms-date">Fase 05 · Hoje</div>
+          <h4 class="ms-title">Qualidade & LGPD</h4>
+          <p class="ms-desc">Testes automatizados, governança de dados e preparação para o estágio.</p>
+        </div>
+      </div>
+
+      <div class="terminal" aria-hidden="true">
+        <div class="term-bar">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-title">~/Curso-Senac · git log --oneline</span>
+        </div>
+        <div class="term-body">
+          <div><span class="prompt">joao@senac</span>:<span class="flag">~/Curso-Senac</span>$ git log --oneline</div>
+          <div><span class="flag">a8f2c1d</span> <span class="out">feat:</span> testes vitest no projeto react</div>
+          <div><span class="flag">b7e4d29</span> <span class="out">feat:</span> prontuário eletrônico com JWT</div>
+          <div><span class="flag">c2a91f0</span> <span class="out">feat:</span> SPA clínica de oftalmologia</div>
+          <div><span class="flag">d5b3e88</span> <span class="out">feat:</span> cliente-app · CRUD MySQL</div>
+          <div><span class="flag">e1f7a3c</span> <span class="out">feat:</span> sistema comercial em Java Swing</div>
+          <div><span class="flag">f9c2b14</span> <span class="out">feat:</span> e-commerce · procedures + views</div>
+          <div><span class="flag">109a5d7</span> <span class="out">feat:</span> primeira API com express</div>
+          <div><span class="flag">2b6d4ef</span> <span class="out">feat:</span> exercícios em linguagem C</div>
+          <div><span class="cmt"># 8 dos +15 commits exibidos.</span></div>
+          <div><span class="prompt">joao@senac</span>:<span class="flag">~/Curso-Senac</span>$ <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- CONTATO -->
+<section class="contact" id="contato">
+  <div class="wrap">
+    <div class="contact-eyebrow">/ 04 — Contato</div>
+    <h2>Vamos <em>construir</em><br/>algo juntos?</h2>
+    <p>
+      Procuro estágio ou primeira oportunidade como desenvolvedor júnior.
+      O código está aberto, o currículo a um clique, e o café fica por conta da casa.
+    </p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:jlino8722@gmail.com">→ jlino8722@gmail.com</a>
+      <a class="btn" href="https://github.com/joao2740/Curso-Senac" target="_blank" rel="noopener">github · @joao2740</a>
+      <a class="btn" href="https://github.com/joao2740" target="_blank" rel="noopener">repositórios públicos</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 · JOÃO LINO · TÉCNICO EM DESENVOLVIMENTO DE SISTEMAS · SENAC</div>
+</footer>
+
+</body>
+</html>
